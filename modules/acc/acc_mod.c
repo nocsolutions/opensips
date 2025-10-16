@@ -174,7 +174,7 @@ static cmd_export_t cmds[] = {
 		REQUEST_ROUTE|FAILURE_ROUTE|BRANCH_ROUTE|LOCAL_ROUTE},
 	{"acc_evi_request", (cmd_function)w_acc_evi_request, {
 		{CMD_PARAM_STR, 0, 0}, {0,0,0}},
-		REQUEST_ROUTE|FAILURE_ROUTE|BRANCH_ROUTE|LOCAL_ROUTE},
+		REQUEST_ROUTE|ONREPLY_ROUTE|FAILURE_ROUTE|BRANCH_ROUTE|LOCAL_ROUTE},
 	{"do_accounting", (cmd_function)w_do_acc, {
 		{CMD_PARAM_STR, do_acc_fixup_type, do_acc_fixup_free_ival},
 		{CMD_PARAM_STR|CMD_PARAM_OPT,

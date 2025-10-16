@@ -132,6 +132,9 @@ static int w_t_wait_no_more_branches(struct sip_msg* msg);
 struct sip_msg* tm_pv_context_request(struct sip_msg* msg);
 struct sip_msg* tm_pv_context_reply(struct sip_msg* msg);
 
+inline static int w_t_release(struct sip_msg* msg);
+extern int dob_flag;
+
 /* these values are used when the transaction has not been defined yet */
 int fr_timeout;
 int fr_inv_timeout;
@@ -266,6 +269,8 @@ static cmd_export_t cmds[]={
 	{"t_anycast_replicate", (cmd_function)tm_anycast_replicate, {{0,0,0}},
 		REQUEST_ROUTE},
 	{"load_tm", (cmd_function)load_tm, {{0,0,0}}, 0},
+	{"t_release", (cmd_function)w_t_release, {{0,0,0}},
+		REQUEST_ROUTE|FAILURE_ROUTE},
 	{0,0,{{0,0,0}},0}
 };
 
@@ -762,6 +767,8 @@ static int mod_init(void)
 
 	minor_branch_flag =
 		get_flag_id_by_name(FLAG_TYPE_BRANCH, minor_branch_flag_str, 0);
+
+	dob_flag = get_flag_id_by_name(FLAG_TYPE_MSG, "DELAYED_BYE", 11);
 
 	if (minor_branch_flag!=-1) {
 		if (minor_branch_flag > (8*sizeof(int)-1)) {
@@ -2128,3 +2135,13 @@ static int pv_get_t_id(struct sip_msg *msg, pv_param_t *param,
 }
 
 
+inline static int w_t_release(struct sip_msg* msg)
+{
+	struct cell *t;
+
+	t = get_t();
+	if (t && t != T_UNDEFINED)
+		put_on_wait(t);
+
+	return 1;
+}

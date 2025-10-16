@@ -100,6 +100,8 @@ int onreply_avp_mode = 0;
 /* disable the 6xx fork-blocking - default no (as per RFC3261) */
 int disable_6xx_block = 0;
 
+int dob_flag = -1;
+
 /* flag for marking minor branches */
 int minor_branch_flag = -1;
 char *minor_branch_flag_str = 0;
@@ -415,10 +417,13 @@ static int _reply_light( struct cell *trans, char* buf, unsigned int len,
 			/* for auth related replies, we do not do retransmission
 			   (via set_final_timer()), but only wait for a final
 			   reply (put_on_wait() ) - see RFC 3261 (26.3.2.4 DoS Protection) */
-			if ((code != 401) && (code != 407))
-				set_final_timer(  trans );
-			else
+			if ((code != 401) && (code != 407)) {
+				if (dob_flag==-1 ||
+				isflagset(trans->uas.request,(flag_t)dob_flag)<0)
+					set_final_timer(  trans );
+			} else {
 				put_on_wait(trans);
+			}
 		}
 	}
 
@@ -505,6 +510,7 @@ static int _reply( struct cell *trans, struct sip_msg* p_msg,
 	if ( (p_msg->msg_flags ^ trans->uas.request->msg_flags) & FL_FORCE_RPORT )
 		su_setport( &trans->uas.response.dst.to, p_msg->rcv.src_port );
 
+	trans->uas.request->flags = p_msg->flags;
 	if (code>=180 && p_msg->to
 				&& (get_to(p_msg)->tag_value.s==0
 			    || get_to(p_msg)->tag_value.len==0)) {

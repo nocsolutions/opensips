@@ -82,6 +82,16 @@ int ipc_send_sync_reply(int dst_proc, void *param);
 
 
 /*
+ * Push the execution of a function, remotely, to all OpenSIPS
+ * workers processes
+ *
+ * Return: 0 on success, -1 on failure
+ */
+
+int ipc_broadcast_rpc(ipc_rpc_f *rpc, void *param);
+
+
+/*
  * Wait for a message sent by a different process synchronously using the
  * ipc_send_sync_reply() function.
  *

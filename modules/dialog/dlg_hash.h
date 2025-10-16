@@ -61,6 +61,8 @@
 #define DLG_FLAG_CSEQ_ENFORCE			(1<<10)
 #define DLG_FLAG_REINVITE_PING_CALLER		(1<<11)
 #define DLG_FLAG_REINVITE_PING_CALLEE		(1<<12)
+#define DLG_FLAG_NOUPDATE_CONTACT_CALLER	(1<<17)
+#define DLG_FLAG_NOUPDATE_CONTACT_CALLEE	(1<<18)
 #define DLG_FLAG_REINVITE_PING_ENGAGED_REQ	(1<<13)
 #define DLG_FLAG_REINVITE_PING_ENGAGED_REPL	(1<<14)
 #define DLG_FLAG_END_ON_RACE_CONDITION		(1<<15)
@@ -347,6 +349,14 @@ void destroy_dlg(struct dlg_cell *dlg);
 				case 'p': \
 					___flags |= DLG_FLAG_PING_CALLEE; \
 					LM_DBG("will ping callee\n"); \
+					break; \
+				case 'C': \
+					___flags |= DLG_FLAG_NOUPDATE_CONTACT_CALLER; \
+					LM_DBG("skip contact update of caller\n"); \
+					break; \
+				case 'c': \
+					___flags |= DLG_FLAG_NOUPDATE_CONTACT_CALLEE; \
+					LM_DBG("skip contact update of callee\n"); \
 					break; \
 				case 'B': \
 					___flags |= DLG_FLAG_BYEONTIMEOUT; \

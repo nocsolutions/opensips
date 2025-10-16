@@ -1063,7 +1063,7 @@ static inline int dr_reload_data_head(struct head_db *hd,
 	LM_INFO("loading drouting data!\n");
 
 	if (!uses_rule_table_query(hd, &rule_table_query)) {
-		new_data = dr_load_routing_info(hd, dr_persistent_state, &hd->drr_table, 1);
+		new_data = dr_load_routing_info(hd, 1, &hd->drr_table, 1);
 		if (!new_data) {
 			LM_CRIT("failed to load routing info\n");
 			goto error;
@@ -1115,7 +1115,7 @@ static inline int dr_reload_data_head(struct head_db *hd,
 
 		dr_dbf->free_result(db_hdl, res);
 
-		new_data = dr_load_routing_info(hd, dr_persistent_state, rules_tables,
+		new_data = dr_load_routing_info(hd, 1, rules_tables,
 		                                rules_no);
 		if (!new_data) {
 			LM_CRIT("failed to load routing info\n");
@@ -1144,39 +1144,6 @@ static inline int dr_reload_data_head(struct head_db *hd,
 
 	/* destroy old data */
 	if (old_data) {
-		/* copy the state of gw/cr from old data */
-		/* interate new gws and search them into old data */
-		for (map_first(new_data->pgw_tree, &it);
-				iterator_is_valid(&it); iterator_next(&it)) {
-			dest = iterator_val(&it);
-			if(dest==NULL)
-				break;
-
-			gw=(pgw_t *)*dest;
-
-			old_gw = get_gw_by_id( old_data->pgw_tree, &gw->id);
-			if (old_gw) {
-				gw->flags &= ~DR_DST_STAT_MASK;
-				gw->flags |= old_gw->flags&DR_DST_STAT_MASK;
-			}
-		}
-		/* interate new crs and search them into old data */
-		for (map_first(new_data->carriers_tree, &it);
-				iterator_is_valid(&it); iterator_next(&it)) {
-			dest = iterator_val(&it);
-			if(dest==NULL)
-				break;
-
-			cr=(pcr_t *)*dest;
-
-
-			old_cr = get_carrier_by_id( old_data->carriers_tree, &cr->id);
-			if (old_cr) {
-				cr->flags &= ~DR_CR_FLAG_IS_OFF;
-				cr->flags |= old_cr->flags&DR_CR_FLAG_IS_OFF;
-			}
-		}
-
 		/* free old data */
 		free_rt_data(old_data, hd->free);
 	}
@@ -2447,8 +2414,6 @@ static int use_next_gw(struct sip_msg* msg,
 					NULL, NULL);
 		}while (avp && (avp->flags&AVP_VAL_STR)==0 );
 		if (!avp) {
-			LM_WARN("no GWs found at all -> have you done do_routing "
-				"in script ?? \n");
 			return -1;
 		}
 		do {

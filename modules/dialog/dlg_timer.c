@@ -688,7 +688,7 @@ int dlg_handle_seq_reply(struct dlg_cell *dlg, struct sip_msg* rpl,
 
 	LM_DBG("Status Code received =  [%d]\n", statuscode);
 
-	if (rpl == FAKED_REPLY || statuscode == 408) {
+	if (rpl == FAKED_REPLY || statuscode == 408 || statuscode == 477) {
 		/* timeout occurred, nothing else to do now
 		 * next time timer fires, it will detect ping reply was not received
 		 */

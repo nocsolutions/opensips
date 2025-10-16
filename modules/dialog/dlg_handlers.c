@@ -1524,6 +1524,14 @@ static inline int dlg_update_contact(struct dlg_cell *dlg, struct sip_msg *msg,
 	int ret = 0;
 	contact_t *ct = NULL;
 
+	if (dlg->flags & (leg == DLG_CALLER_LEG?
+			DLG_FLAG_NOUPDATE_CONTACT_CALLER:DLG_FLAG_NOUPDATE_CONTACT_CALLEE)) {
+		LM_DBG("skip updating calle%c(%d) for '%.*s'\n",
+				(leg == DLG_CALLER_LEG ? 'e': 'r'), leg,
+				dlg->callid.len, dlg->callid.s);
+		return;
+	}
+
 	if (!msg->contact &&
 		(parse_headers(msg, HDR_CONTACT_F, 0) < 0 || !msg->contact)) {
 		LM_DBG("INVITE or UPDATE w/o a contact - not updating!\n");
@@ -1698,7 +1706,8 @@ int dlg_create_dialog(struct cell* t, struct sip_msg *req,unsigned int flags)
 		/* a dialog is already created - just update flags, if provisioned */
 		if (flags) {
 			dlg->flags &= ~(DLG_FLAG_PING_CALLER | DLG_FLAG_PING_CALLEE |
-			DLG_FLAG_BYEONTIMEOUT | DLG_FLAG_REINVITE_PING_CALLER | DLG_FLAG_REINVITE_PING_CALLEE);
+			DLG_FLAG_BYEONTIMEOUT | DLG_FLAG_REINVITE_PING_CALLER | DLG_FLAG_REINVITE_PING_CALLEE |
+			DLG_FLAG_NOUPDATE_CONTACT_CALLER | DLG_FLAG_NOUPDATE_CONTACT_CALLEE);
 			dlg->flags |= flags;
 			dlg_setup_reinvite_callbacks(t, req, dlg);
 		}

@@ -384,7 +384,7 @@ int w_acc_evi_request(struct sip_msg *rq, str* comment)
 	}
 #endif
 	if (acc_env.code < 300) {
-		env_set_event(acc_event, acc_event_params, evi_params);
+		env_set_event(acc_cdr_event, acc_cdr_event_params, evi_cdr_params);
 		return acc_evi_request( rq, NULL, 0);
 	} else {
 		env_set_event(acc_missed_event, acc_missed_event_params,

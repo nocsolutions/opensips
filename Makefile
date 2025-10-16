@@ -471,8 +471,7 @@ sunpkg:
 
 .PHONY: install-app install-modules-all install
 # Install app only, excluding console, modules and module docs
-install-app: mk-install-dirs install-cfg install-bin \
-	install-app-doc install-man
+install-app: mk-install-dirs install-bin
 
 # Install all module stuff (except modules-docbook?)
 install-modules-all: install-modules install-modules-doc

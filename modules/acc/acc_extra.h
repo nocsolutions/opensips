@@ -62,7 +62,7 @@ struct acc_extra {
 typedef str tag_t;
 
 
-#define MAX_ACC_EXTRA 64
+#define MAX_ACC_EXTRA 128
 #define MAX_ACC_LEG   16
 #define MAX_ACC_BUFS  3
 

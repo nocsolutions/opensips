@@ -218,6 +218,17 @@ again:
 	return 0;
 }
 
+int ipc_broadcast_rpc(ipc_rpc_f *rpc, void *param)
+{
+	int i, ret = 0;;
+
+	for (i = 1; i < counted_max_processes; i++) {
+		if (!(pt[i].flags & OSS_PROC_NO_IPC))
+			ret += __ipc_send_job(IPC_FD_WRITE(i), i, ipc_rpc_type, rpc, param);
+	}
+	return ret;
+}
+
 int ipc_send_job(int dst_proc, ipc_handler_type type, void *payload)
 {
 	return __ipc_send_job(IPC_FD_WRITE(dst_proc), dst_proc,

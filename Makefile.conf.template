@@ -92,7 +92,7 @@ DEFS+= -DDBG_MALLOC #Include additional, debug-enabled allocator flavors
 #DEFS+= -DUSE_UMUTEX #Use FreeBSD-specific low-level mutexes for locking
 #DEFS+= -DUSE_POSIX_SEM #Use POSIX sems for locking
 #DEFS_GROUP_END
-#DEFS+= -DUSE_FUTEX #Use linux futexes with fast architecture specific locking
+DEFS+= -DUSE_FUTEX #Use linux futexes with fast architecture specific locking
 #DEFS+= -DBUSY_WAIT #Use busy waiting on the lock
 #DEFS+= -DDBG_LOCK #Attach debug info to all lock structures
 #DEFS+= -DDBG_STRUCT_HIST #Include support for struct history logging
